@@ -15,7 +15,7 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       theme: ThemeData.dark().copyWith(
-        scaffoldBackgroundColor: const Color(0xFF171717), // Nền tối sâu hơn
+        scaffoldBackgroundColor: const Color(0xFF171717),
       ),
       home: const CalculatorScreen(),
     );
@@ -37,9 +37,7 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
     setState(() {
       if (text == "C") {
         _display = "0";
-      }
-      // SỬA DÒNG NÀY: Bỏ khoảng trắng ở hai đầu chữ ⌫
-      else if (text == "⌫") {
+      } else if (text == "⌫") {
         _display = _display.length > 1
             ? _display.substring(0, _display.length - 1)
             : "0";
@@ -53,7 +51,6 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
 
   void _calculate() {
     try {
-      // 1. Lấy biểu thức từ màn hình và chuẩn hóa ký tự [cite: 2, 4]
       String finalExpression = _display
           .replaceAll('×', '*')
           .replaceAll('÷', '/')
@@ -69,14 +66,13 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
 
       setState(() {
         _display = eval.toString();
-        // Loại bỏ phần thập phân .0 nếu là số nguyên cho đẹp mắt [cite: 2]
         if (_display.endsWith(".0")) {
           _display = _display.substring(0, _display.length - 2);
         }
       });
     } catch (e) {
       setState(() {
-        _display = "Lỗi"; // Hiển thị lỗi nếu biểu thức sai [cite: 2]
+        _display = "Lỗi";
       });
     }
   }
@@ -98,6 +94,7 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
         ),
       ),
       body: Column(
+        //
         children: [
           // Khu vực hiển thị kết quả
           Expanded(
